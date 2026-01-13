@@ -2,6 +2,8 @@
 
 SafeDep Package Viewer is a Next.js 16 app that renders a public package scan report using SafeDep Insights and Malysis data. It mirrors the provided Figma layout and displays vulnerabilities, versions, licenses, and scorecard metadata for a given package URL.
 
+Data is fetched server-side via Next.js Server Actions, then rendered in a single report page with shadcn Tabs + Tables.
+
 ## Requirements
 
 - Node.js 18+
@@ -29,6 +31,12 @@ SafeDep Package Viewer is a Next.js 16 app that renders a public package scan re
 http://localhost:3000/p/npm/express/4.10.5
 ```
 
+## Route Format
+
+```
+/p/{ecosystem}/{name}/{version}
+```
+
 ## Notes
 
 - Uses Next.js Server Actions to keep API keys server-only.
@@ -43,3 +51,8 @@ http://localhost:3000/p/npm/express/4.10.5
 ![Screenshot 487](docs/screenshots/Screenshot%20(487).png)
 ![Screenshot 488](docs/screenshots/Screenshot%20(488).png)
 ![Screenshot 489](docs/screenshots/Screenshot%20(489).png)
+
+## Troubleshooting
+
+- If you get 401/403, confirm SAFEDEP_TENANT_ID and SAFEDEP_API_KEY in `.env.local` and restart `npm run dev`.
+- Some packages may not have Insights/Malysis data; the UI shows a friendly empty state.
